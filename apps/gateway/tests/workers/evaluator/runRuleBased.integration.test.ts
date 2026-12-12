@@ -47,6 +47,7 @@ import {
   upsertEvaluationReport,
 } from "../../../src/workers/evaluator/runRuleBased.js";
 import { platformDefaultRubric } from "../../../src/workers/evaluator/fixtures/platformDefault.js";
+import { ensureCurrentClientEventsPartitions } from "../../factories/clientEventsPartitions.js";
 
 // Continuous (v2) rubric scoring solely off facet_user_satisfaction, mirroring
 // the `contRubric` shape from packages/evaluator's ruleEngine.test.ts. Used to
@@ -111,6 +112,7 @@ beforeAll(async () => {
   pool.on("error", () => {});  // swallow 57P01 admin-shutdown on container teardown
   db = drizzle(pool) as unknown as Database;
   await migrate(db, { migrationsFolder });
+  await ensureCurrentClientEventsPartitions(db);
 
   // Seed org
   const [org] = await db

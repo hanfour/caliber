@@ -15,6 +15,7 @@ import {
   makeOrg,
   makeTestRedis,
   makeUser,
+  rollClientEventsPartitions,
   setupTestDb,
 } from "../../factories/index.js";
 
@@ -38,6 +39,7 @@ async function authorize(token: string, userId: string, orgId: string) {
 
 beforeAll(async () => {
   testDb = await setupTestDb();
+  await rollClientEventsPartitions(testDb.db);
   org = await makeOrg(testDb.db);
   admin = await makeUser(testDb.db, {
     orgId: org.id,

@@ -14,6 +14,7 @@ import {
 } from "@caliber/gateway-core";
 import {
   setupTestDb,
+  rollClientEventsPartitions,
   makeOrg,
   makeUser,
   defaultTestEnv,
@@ -103,6 +104,7 @@ function makeSession(overrides: Record<string, unknown> = {}) {
 
 beforeAll(async () => {
   testDb = await setupTestDb();
+  await rollClientEventsPartitions(testDb.db);
 });
 
 afterAll(async () => {

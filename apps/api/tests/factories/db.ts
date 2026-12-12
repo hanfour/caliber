@@ -5,6 +5,7 @@ import pg from 'pg'
 import path from 'node:path'
 import { createRequire } from 'node:module'
 import * as schema from '@caliber/db/schema'
+import { ensureClientEventsPartitions } from '../../src/services/clientEventsPartitions.js'
 
 const require = createRequire(import.meta.url)
 export const migrationsFolder = path.resolve(
@@ -50,4 +51,21 @@ export async function setupTestDb() {
 }
 
 export type TestDb = Awaited<ReturnType<typeof setupTestDb>>
+
+/**
+ * Create the client_events partitions for the current month and the
+ * lookahead window, the way the API server does at boot.
+ *
+ * Migration 0013 only ships partitions for 2026-05 through 2026-08. Later
+ * months come from the roll-forward in services/clientEventsPartitions.
+ * client_events.ingested_at defaults to now(), so a suite that inserts
+ * events has to roll the partitions forward too, or Postgres rejects the
+ * insert with "no partition of relation client_events found for row".
+ *
+ * Kept out of setupTestDb() on purpose: the migration tests assert the
+ * exact partitions that 0013 ships.
+ */
+export async function rollClientEventsPartitions(db: TestDb['db']) {
+  await ensureClientEventsPartitions({ db })
+}
 export type { StartedPostgreSqlContainer }

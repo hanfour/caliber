@@ -6,6 +6,7 @@ import { resolvePermissions } from "@caliber/auth";
 import type { ServerEnv } from "@caliber/config";
 import {
   setupTestDb,
+  rollClientEventsPartitions,
   makeOrg,
   makeUser,
   defaultTestEnv,
@@ -41,6 +42,7 @@ let t: Awaited<ReturnType<typeof setupTestDb>>;
 
 beforeAll(async () => {
   t = await setupTestDb();
+  await rollClientEventsPartitions(t.db);
 });
 afterAll(async () => {
   await t.stop();
