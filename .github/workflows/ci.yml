@@ -17,7 +17,7 @@ jobs:
       - uses: pnpm/action-setup@v5
       - uses: actions/setup-node@v6
         with:
-          node-version: 20
+          node-version: 22
           cache: pnpm
       - run: pnpm install --frozen-lockfile
       # Keep Next's build separate from typecheck. Both touch `.next/types`;
@@ -58,7 +58,7 @@ jobs:
       - uses: pnpm/action-setup@v5
       - uses: actions/setup-node@v6
         with:
-          node-version: 20
+          node-version: 22
           cache: pnpm
       - run: pnpm install --frozen-lockfile
       - name: Build workspace packages (needed by tests that import @caliber/db, @caliber/gateway-core, @caliber/queue, @caliber/i18n-validation/server)
@@ -79,7 +79,7 @@ jobs:
       - uses: pnpm/action-setup@v5
       - uses: actions/setup-node@v6
         with:
-          node-version: 20
+          node-version: 22
           cache: pnpm
       - run: pnpm install --frozen-lockfile
       - name: Build workspace packages (needed by tests that import @caliber/db, @caliber/gateway-core, @caliber/queue)
@@ -106,7 +106,7 @@ jobs:
       - uses: pnpm/action-setup@v5
       - uses: actions/setup-node@v6
         with:
-          node-version: 20
+          node-version: 22
           cache: pnpm
       - run: pnpm install --frozen-lockfile
       - name: Build workspace packages (needed by tests that import @caliber/db, @caliber/gateway-core, @caliber/queue)
@@ -126,7 +126,7 @@ jobs:
       - uses: pnpm/action-setup@v5
       - uses: actions/setup-node@v6
         with:
-          node-version: 20
+          node-version: 22
           cache: pnpm
       - run: pnpm install --frozen-lockfile
       - name: Build workspace packages (needed by tests that import @caliber/db, @caliber/auth, @caliber/gateway-core, @caliber/evaluator, @caliber/queue, @caliber/i18n-validation/server)
@@ -146,7 +146,7 @@ jobs:
       - uses: pnpm/action-setup@v5
       - uses: actions/setup-node@v6
         with:
-          node-version: 20
+          node-version: 22
           cache: pnpm
       - run: pnpm install --frozen-lockfile
       - name: Build workspace packages (needed by tests that import @caliber/db, @caliber/gateway-core, @caliber/queue)
@@ -225,7 +225,7 @@ jobs:
       - uses: pnpm/action-setup@v5
       - uses: actions/setup-node@v6
         with:
-          node-version: 20
+          node-version: 22
           cache: pnpm
       - run: pnpm install --frozen-lockfile
       - name: Apply migrations
