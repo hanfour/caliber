@@ -1,4 +1,8 @@
-export { setupTestDb, migrationsFolder } from "./db.js";
+export {
+  setupTestDb,
+  migrationsFolder,
+  rollClientEventsPartitions,
+} from "./db.js";
 export type { TestDb, StartedPostgreSqlContainer } from "./db.js";
 export { withUsageLogsScoredDropped } from "./usageLogsScoredView.js";
 export { makeOrg, makeDept, makeTeam } from "./org.js";

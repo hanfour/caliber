@@ -42,6 +42,7 @@ import {
   type Database,
 } from "@caliber/db";
 import { executeGdprDeletions } from "../../src/workers/gdprDelete.js";
+import { ensureCurrentClientEventsPartitions } from "../factories/clientEventsPartitions.js";
 
 const require = createRequire(import.meta.url);
 const migrationsFolder = path.resolve(
@@ -67,6 +68,7 @@ beforeAll(async () => {
   pool.on("error", () => {});  // swallow 57P01 admin-shutdown on container teardown
   db = drizzle(pool) as unknown as Database;
   await migrate(db, { migrationsFolder });
+  await ensureCurrentClientEventsPartitions(db);
 
   const [org] = await db
     .insert(organizations)

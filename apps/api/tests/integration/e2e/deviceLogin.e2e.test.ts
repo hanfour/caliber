@@ -4,6 +4,7 @@ import { and, eq } from "drizzle-orm";
 import { clientSessions, clientEvents, apiKeys } from "@caliber/db";
 import {
   setupTestDb,
+  rollClientEventsPartitions,
   makeOrg,
   makeUser,
   callerFor,
@@ -31,6 +32,7 @@ let userId: string;
 
 beforeAll(async () => {
   testDb = await setupTestDb();
+  await rollClientEventsPartitions(testDb.db);
   const org = await makeOrg(testDb.db);
   const user = await makeUser(testDb.db, { orgId: org.id });
   userId = user.id;
